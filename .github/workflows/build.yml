@@ -1,0 +1,63 @@
+name: Build XboxStream.exe
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Publish single-file XboxStream.exe
+        shell: pwsh
+        run: |
+          dotnet publish XboxStream.csproj `
+            -c Release `
+            -r win-x64 `
+            --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:EnableCompressionInSingleFile=true `
+            -p:DebugType=none `
+            -p:DebugSymbols=false `
+            -o publish
+
+      - name: Verify single-file output
+        shell: pwsh
+        run: |
+          Get-ChildItem publish
+          if (-not (Test-Path "publish/XboxStream.exe")) {
+            Write-Error "publish/XboxStream.exe was not produced!"
+            exit 1
+          }
+
+      - name: Upload XboxStream.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: XboxStream-win-x64
+          path: publish/XboxStream.exe
+          if-no-files-found: error
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: publish/XboxStream.exe
+          generate_release_notes: true
