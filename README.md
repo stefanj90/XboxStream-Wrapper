@@ -7,6 +7,7 @@ Eine minimale, eigenständige Windows-11-App (C# WinForms + Microsoft Edge WebVi
 - **Echter, rahmenloser Vollbildmodus** ohne Browser-Menü, Adressleiste, Kontextmenü oder Zoom-Steuerung
 - **Dauerhafte Anmeldung**: Cookies und Session-Daten werden lokal im Unterordner `./data` direkt neben der `XboxStream.exe` gespeichert
 - **Sofortiges, sauberes Beenden**: Beim Schließen (`Alt+F4` oder `STEAM`-Taste → *Spiel beenden*) wird die WebView2-Instanz sauber abgebaut und der Prozess sofort komplett beendet
+- **Hardware-Videodecodierung fest aktiviert**: WebView2 startet standardmäßig mit `--enable-gpu-rasterization --ignore-gpu-blocklist --enable-accelerated-video-decode`, sodass Hardware-Decoding auf dem Steam Deck unter Windows 11 dauerhaft aktiv ist
 - **Einzelne portable `.exe`**: Keine Installation nötig (benötigt nur die unter Windows 11 vorinstallierte Edge WebView2 Runtime)
 
 ## Verwendung unter Steam (Big Picture / Steam Deck)

@@ -52,7 +52,7 @@ public sealed class MainForm : Form
             Directory.CreateDirectory(userDataFolder);
 
             var options = new CoreWebView2EnvironmentOptions(
-                "--autoplay-policy=no-user-gesture-required");
+                "--autoplay-policy=no-user-gesture-required --enable-gpu-rasterization --ignore-gpu-blocklist --enable-accelerated-video-decode");
 
             CoreWebView2Environment environment = await CoreWebView2Environment.CreateAsync(
                 browserExecutableFolder: null,
