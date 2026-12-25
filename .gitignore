@@ -6,3 +6,5 @@ data/
 *.user
 *.suo
 *.pdb
+linux/node_modules/
+linux/dist/

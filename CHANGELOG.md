@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.0] - 2026-12-25
+
+- Linux-Variante auf Electron-Basis (`linux/`) hinzugefügt, inklusive automatischem AppImage-Build (`XboxStream.AppImage`) auf `ubuntu-latest` im GitHub-Actions-Workflow und Release-Upload.
+- Hardware-Decoding für AMD / Steam Deck unter Linux fest aktiviert (`--enable-features=VaapiVideoDecoder,VaapiVideoEncoder --ignore-gpu-blocklist --enable-gpu-rasterization --enable-accelerated-video-decode`).
+- Dauerhafte Speicherung von Cookies/Login-Daten im Ordner `./data` direkt neben dem `.AppImage`.
+
 ## [1.0.1] - 2026-12-23
 
 - Hardware-Decoding für WebView2/Steam Deck fest aktiviert (`--enable-gpu-rasterization --ignore-gpu-blocklist --enable-accelerated-video-decode`).

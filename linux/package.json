@@ -1,0 +1,41 @@
+{
+  "name": "xboxstream",
+  "productName": "XboxStream",
+  "version": "1.1.0",
+  "description": "Minimal fullscreen Xbox Cloud Gaming wrapper for Steam Deck (Linux / SteamOS / CachyOS)",
+  "main": "main.js",
+  "author": "stefanj90",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --linux AppImage"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.stefanj90.xboxstream",
+    "productName": "XboxStream",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "icon.png"
+    ],
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Game",
+      "icon": "icon.png",
+      "artifactName": "XboxStream.AppImage"
+    }
+  }
+}
