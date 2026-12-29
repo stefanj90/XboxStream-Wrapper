@@ -92,7 +92,7 @@ async function loadBetterXcloudScript(userDataDir) {
     const response = await fetch(BETTER_XCLOUD_URL, {
       redirect: "follow",
       signal: AbortSignal.timeout(5000),
-      headers: { "User-Agent": "XboxStream/1.2.0" }
+      headers: { "User-Agent": "XboxStream/1.3.0" }
     });
     if (response.ok) {
       const text = await response.text();

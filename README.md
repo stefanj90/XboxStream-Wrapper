@@ -68,13 +68,14 @@ Optional kann unter Windows und Linux eine alternative Ziel-URL als Startparamet
 
 ## Selbst bauen
 
-### Windows (`XboxStream.exe`)
+### Windows (`windows/` → `XboxStream.exe`, WebView2)
 
 ```powershell
+cd windows
 dotnet publish XboxStream.csproj -c Release -r win-x64 --self-contained true -o publish
 ```
 
-### Linux (`XboxStream.AppImage`)
+### Linux (`linux/` → `XboxStream.AppImage`, Electron + VA-API)
 
 ```bash
 cd linux
@@ -84,7 +85,7 @@ npm run build
 
 Die fertige Datei liegt anschließend unter `linux/dist/XboxStream.AppImage`.
 
-### Android (`XboxStream.apk`)
+### Android (`android/` → `XboxStream.apk`, Mozilla GeckoView)
 
 ```bash
 cd android

@@ -25,7 +25,8 @@ jobs:
         with:
           dotnet-version: "8.0.x"
 
-      - name: Publish single-file XboxStream.exe
+      - name: Publish single-file XboxStream.exe (WebView2)
+        working-directory: windows
         shell: pwsh
         run: |
           dotnet publish XboxStream.csproj `
@@ -40,11 +41,12 @@ jobs:
             -o publish
 
       - name: Verify Windows output
+        working-directory: windows
         shell: pwsh
         run: |
           Get-ChildItem publish
           if (-not (Test-Path "publish/XboxStream.exe")) {
-            Write-Error "publish/XboxStream.exe was not produced!"
+            Write-Error "windows/publish/XboxStream.exe was not produced!"
             exit 1
           }
 
@@ -52,7 +54,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: XboxStream-win-x64
-          path: publish/XboxStream.exe
+          path: windows/publish/XboxStream.exe
           if-no-files-found: error
 
   build-linux:

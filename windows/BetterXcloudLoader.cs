@@ -114,7 +114,7 @@ internal static class BetterXcloudLoader
             {
                 Timeout = TimeSpan.FromSeconds(5)
             };
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("XboxStream/1.2.0");
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("XboxStream/1.3.0");
 
             using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
             using HttpResponseMessage response = await client.GetAsync(ScriptUrl, cts.Token);

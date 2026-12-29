@@ -2,6 +2,10 @@ bin/
 obj/
 publish/
 data/
+windows/bin/
+windows/obj/
+windows/publish/
+windows/data/
 .vs/
 *.user
 *.suo
