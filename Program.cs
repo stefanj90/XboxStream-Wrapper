@@ -12,10 +12,22 @@ internal static class Program
     {
         ApplicationConfiguration.Initialize();
 
-        string startUrl = args.Length > 0 && Uri.TryCreate(args[0], UriKind.Absolute, out _)
-            ? args[0]
-            : DefaultUrl;
+        string startUrl = DefaultUrl;
+        foreach (string arg in args)
+        {
+            if (string.IsNullOrWhiteSpace(arg) || arg.StartsWith('-'))
+            {
+                continue;
+            }
 
-        Application.Run(new MainForm(startUrl));
+            if (Uri.TryCreate(arg, UriKind.Absolute, out Uri? uri) &&
+                (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps))
+            {
+                startUrl = uri.ToString();
+                break;
+            }
+        }
+
+        Application.Run(new MainForm(startUrl, args));
     }
 }

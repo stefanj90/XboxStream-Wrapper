@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0] - 2026-12-29
+
+- Offizielles **Better xCloud**-Userscript (`redphx/better-xcloud`) fest in beide Varianten integriert – lädt beim Start automatisch von GitHub mit lokalem Offline-Cache unter `./data/better-xcloud.user.js`.
+  - **Windows (WebView2):** Injektion vor dem Seitenaufbau über `AddScriptToExecuteOnDocumentCreatedAsync`.
+  - **Linux (Electron / AppImage):** Injektion über `preload.js` (`webFrame.executeJavaScript`) mit `dom-ready`-Fallback (`webContents.executeJavaScript`).
+- Better xCloud lässt sich bei Bedarf per Startparameter (`--no-better-xcloud`) oder über `config.json` (`{ "betterXcloud": false }`) deaktivieren.
+- Hinweis in der `README.md` ergänzt, bei automatischer Umleitung auf `play.xbox.com` über das Profilbild auf „Exit preview“ zu wechseln.
+
 ## [1.1.0] - 2026-12-25
 
 - Linux-Variante auf Electron-Basis (`linux/`) hinzugefügt, inklusive automatischem AppImage-Build (`XboxStream.AppImage`) auf `ubuntu-latest` im GitHub-Actions-Workflow und Release-Upload.

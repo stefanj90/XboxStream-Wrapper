@@ -5,12 +5,32 @@ Ein minimaler, eigenständiger Vollbild-Wrapper für **Xbox Cloud Gaming** (`htt
 ## Features
 
 - **Echter, rahmenloser Vollbildmodus** ohne Browser-Menü, Adressleiste, Kontextmenü oder Zoom-Steuerung
+- **Integriertes Better xCloud**: Lädt beim Start automatisch das offizielle Userscript ([`redphx/better-xcloud`](https://github.com/redphx/better-xcloud)) direkt von GitHub (mit lokalem Offline-Cache unter `./data/better-xcloud.user.js`) und injiziert es ohne Tampermonkey
 - **Dauerhafte Anmeldung**: Cookies und Session-Daten werden lokal im Unterordner `./data` direkt neben der `XboxStream.exe` bzw. `XboxStream.AppImage` gespeichert
 - **Sofortiges, sauberes Beenden**: Beim Schließen (`Alt+F4` oder `STEAM`-Taste → *Spiel beenden*) wird der Prozess sofort vollständig beendet
 - **Hardware-Videodecodierung fest aktiviert**:
   - **Windows 11 (WebView2)**: `--enable-gpu-rasterization --ignore-gpu-blocklist --enable-accelerated-video-decode`
   - **Linux / SteamOS / CachyOS (Electron / AMD VA-API)**: `--enable-features=VaapiVideoDecoder,VaapiVideoEncoder --ignore-gpu-blocklist --enable-gpu-rasterization --enable-accelerated-video-decode`
 - **Einzelne portable Datei**: Keine Installation nötig – einfach herunterladen und in Steam einbinden
+
+## Better xCloud (integriert)
+
+**Better xCloud** ist standardmäßig aktiv und wird unter Windows (WebView2 `AddScriptToExecuteOnDocumentCreatedAsync`) sowie Linux (Electron `preload.js` + `dom-ready`-Fallback) automatisch beim Aufruf von `xbox.com/play` ausgeführt.
+
+> **Hinweis zu `play.xbox.com` (Preview):** Falls Microsoft automatisch auf die neue Preview-Oberfläche (`play.xbox.com`) umleitet, wird Better xCloud dort noch nicht geladen. Klicke in diesem Fall oben rechts auf dein **Profilbild** und wähle **„Exit preview“** (bzw. *Vorschau verlassen*), um zur regulären `xbox.com/play`-Oberfläche zurückzukehren.
+
+### Better xCloud bei Bedarf deaktivieren
+
+- **Per Startparameter (z. B. in den Steam-Startoptionen):**
+  ```bash
+  --no-better-xcloud
+  ```
+- **Oder dauerhaft per Konfigurationsdatei `config.json`** direkt neben `XboxStream.exe` bzw. `XboxStream.AppImage` (oder in `./data/config.json`):
+  ```json
+  {
+    "betterXcloud": false
+  }
+  ```
 
 ## Verwendung unter Windows 11 (Steam Big Picture / Steam Deck)
 

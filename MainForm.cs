@@ -10,11 +10,13 @@ namespace XboxStream;
 public sealed class MainForm : Form
 {
     private readonly string _startUrl;
+    private readonly string[] _args;
     private WebView2? _webView;
 
-    public MainForm(string startUrl)
+    public MainForm(string startUrl, string[] args)
     {
         _startUrl = startUrl;
+        _args = args;
 
         Text = "Xbox Cloud Gaming";
         BackColor = Color.FromArgb(16, 16, 16);
@@ -70,6 +72,15 @@ public sealed class MainForm : Form
             core.Settings.IsPinchZoomEnabled = false;
             core.Settings.IsSwipeNavigationEnabled = false;
             core.Settings.IsBuiltInErrorPageEnabled = true;
+
+            if (BetterXcloudLoader.IsEnabled(_args, exeDir, userDataFolder))
+            {
+                string? betterXcloudScript = await BetterXcloudLoader.LoadWrappedScriptAsync(userDataFolder);
+                if (!string.IsNullOrWhiteSpace(betterXcloudScript))
+                {
+                    await core.AddScriptToExecuteOnDocumentCreatedAsync(betterXcloudScript);
+                }
+            }
 
             core.NewWindowRequested += (_, args) =>
             {
