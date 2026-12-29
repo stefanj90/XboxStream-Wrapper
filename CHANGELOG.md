@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.0] - 2026-12-29
+
+- **Android- / Amazon-Fire-HD-8-Build (`android/`, `XboxStream.apk`)** hinzugefügt:
+  - Nutzt die eingebettete **Mozilla GeckoView**-Engine (`143.x`, `minSdk 24`, `armeabi-v7a` + `arm64-v8a`) und umgeht die veraltete Android-/Amazon-System-WebView komplett.
+  - Lädt `https://www.xbox.com/play` im immersiven Landscape-Vollbildmodus mit Hardware-Beschleunigung, aktivem Bildschirm (`FLAG_KEEP_SCREEN_ON`), Autoplay-/DRM-Freigabe und nativer Gamepad-Weiterleitung.
+  - Bindet das offizielle **Better xCloud**-Userscript (`redphx/better-xcloud`) über eine integrierte GeckoView-WebExtension (`assets/better-xcloud/`) automatisch beim Build und Start ein.
+- GitHub-Actions-Workflow um den Job `build-android` (`ubuntu-latest`) erweitert, der automatisch eine installierbare `XboxStream.apk` baut und im GitHub Release bereitstellt.
+
 ## [1.2.0] - 2026-12-29
 
 - Offizielles **Better xCloud**-Userscript (`redphx/better-xcloud`) fest in beide Varianten integriert – lädt beim Start automatisch von GitHub mit lokalem Offline-Cache unter `./data/better-xcloud.user.js`.

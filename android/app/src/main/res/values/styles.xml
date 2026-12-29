@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.XboxStream" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">#101010</item>
+        <item name="android:colorBackground">#101010</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:statusBarColor">#101010</item>
+        <item name="android:navigationBarColor">#101010</item>
+    </style>
+</resources>

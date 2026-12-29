@@ -1,7 +1,7 @@
 {
   "name": "xboxstream",
   "productName": "XboxStream",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Minimal fullscreen Xbox Cloud Gaming wrapper for Steam Deck (Linux / SteamOS / CachyOS)",
   "main": "main.js",
   "author": "stefanj90",

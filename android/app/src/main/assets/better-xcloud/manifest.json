@@ -1,0 +1,30 @@
+{
+  "manifest_version": 2,
+  "name": "Better xCloud",
+  "version": "1.3.0",
+  "description": "Built-in Better xCloud userscript injector for XboxStream",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "better-xcloud@xboxstream.local"
+    }
+  },
+  "web_accessible_resources": [
+    "better-xcloud.user.js"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.xbox.com/*/play*",
+        "https://www.xbox.com/*/auth/msa?*loggedIn*"
+      ],
+      "exclude_matches": [
+        "https://www.xbox.com/*/xbox-game-pass/play-day-one"
+      ],
+      "js": [
+        "inject.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}

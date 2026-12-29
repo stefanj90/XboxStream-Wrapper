@@ -8,3 +8,9 @@ data/
 *.pdb
 linux/node_modules/
 linux/dist/
+android/.gradle/
+android/build/
+android/app/build/
+android/dist/
+android/local.properties
+android/app/src/main/assets/better-xcloud/better-xcloud.user.js
